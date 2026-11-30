@@ -48,3 +48,16 @@ def test_companion_explicitly_discloses_origin_and_review_status() -> None:
     assert "not" in text.lower() and "measurements" in text.lower()
     assert "pending" in text.lower()
     assert "analyze_illustrative_pendulum.py" in text
+
+
+def test_nonfinite_length_is_rejected(tmp_path) -> None:
+    import runpy
+    import pytest
+
+    analyze = runpy.run_path(str(SCRIPT))["analyze"]
+    for invalid_length in ("nan", "inf", "-inf"):
+        original = DATA.read_text(encoding="utf-8")
+        invalid = tmp_path / "invalid.csv"
+        invalid.write_text(original.replace("0.25,", invalid_length + ",", 1), encoding="utf-8")
+        with pytest.raises(ValueError, match="positive finite"):
+            analyze(invalid)
