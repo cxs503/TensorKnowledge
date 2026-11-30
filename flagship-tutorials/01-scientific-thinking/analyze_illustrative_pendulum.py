@@ -23,7 +23,7 @@ def analyze(path: Path = DATA):
                 raise ValueError("Each row must explicitly identify invented illustrative values")
             length = float(item["length_m"])
             trial_times = [float(item[k]) for k in TRIAL_COLUMNS]
-            if length <= 0 or any(t <= 0 or not math.isfinite(t) for t in trial_times):
+            if not math.isfinite(length) or length <= 0 or any(t <= 0 or not math.isfinite(t) for t in trial_times):
                 raise ValueError("Lengths and trial times must be positive finite quantities")
             mean_period = sum(trial_times) / (10.0 * len(trial_times))
             rows.append({"length_m": length, "mean_period_s": mean_period, "period_squared_s2": mean_period ** 2})
@@ -33,9 +33,11 @@ def analyze(path: Path = DATA):
     y = [r["period_squared_s2"] for r in rows]
     xm, ym = sum(x) / len(x), sum(y) / len(y)
     sxx = sum((v - xm) ** 2 for v in x)
+    if not math.isfinite(sxx) or sxx <= 0:
+        raise ValueError("Length variation must be positive and finite")
     slope = sum((xi - xm) * (yi - ym) for xi, yi in zip(x, y)) / sxx
     intercept = ym - slope * xm
-    if slope <= 0:
+    if not math.isfinite(slope) or not math.isfinite(intercept) or slope <= 0:
         raise ValueError("Cannot calculate a positive gravity proxy from a nonpositive slope")
     for row in rows:
         row["fitted_s2"] = slope * row["length_m"] + intercept
