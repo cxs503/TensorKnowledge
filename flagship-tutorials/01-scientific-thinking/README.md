@@ -1,7 +1,7 @@
 # Scientific Thinking: From Observation to Explanation
 
 **Status:** draft  
-**Version:** 0.2.3  
+**Version:** 0.2.4  
 **Audience:** curious learners; no specialist science background required  
 **Estimated time:** 3–5 hours, plus optional follow-up investigation  
 **Domains:** Cognitive Foundations; Evidence and Reality; Models and Principles; Creativity and Discovery  
@@ -23,6 +23,10 @@ By the end, you should be able to:
 8. transfer the process to a new question and explain what remains unknown.
 
 You do not need to memorize every scientific fact. You do need enough foundational knowledge to recognize what a claim means, what evidence would support it, and where an explanation may fail.
+
+**Prerequisites:** basic arithmetic, square roots, reading a simple graph, and familiarity with seconds and metres. A spreadsheet or paper calculation can replace Python; physical equipment is needed only for the measurement route.
+
+**Concept map:** observation → question → hypothesis → test design → measurement → evidence → model comparison → revision → new question. Uncertainty qualifies measurement and inference at every stage. The arrows are a learning guide, not a universal sequence.
 
 ## 2. The inquiry cycle
 
@@ -103,7 +107,7 @@ This is a model, not a law that applies under every condition. It assumes a poin
 2. Measure length from the pivot to the centre of the weight.
 3. Use a small release angle, for example about 5–10 degrees.
 4. Release without pushing.
-5. Time 10 complete oscillations, not just one.
+5. Start timing at a crossing of a reference mark near equilibrium, count that crossing as zero, and stop at the tenth subsequent crossing in the same direction. Opposite-direction crossings are not full cycles.
 6. Divide the total time by 10 to estimate the period.
 7. Repeat at least three times at the same length.
 8. Repeat for several lengths, for example 0.25 m, 0.40 m, 0.55 m, and 0.70 m.
@@ -120,7 +124,7 @@ Timing multiple oscillations reduces the relative effect of stopwatch reaction t
 - formulas, rounding, graph axes and units, fitting method, and whether the fitted intercept was free or fixed;
 - whether values are learner measurements, a published dataset, or simulated data.
 
-Keep raw observations separate from calculated periods and fitted results. Do not silently delete inconvenient trials.
+Keep raw observations separate from calculated periods and fitted results. Do not silently delete inconvenient trials. Use the [physical-run and learner-pilot protocol](PILOT_PROTOCOL.md) for a blank acquisition record, independent-review requirements, and a proposed formative pilot. It has not yet been executed.
 
 **Safety:** keep the weight small, secure the pivot, keep faces and fragile objects out of the swing path, and do not use an overhead fixture that may detach.
 
@@ -202,8 +206,8 @@ A useful scientific habit is to ask: **What result would make me change my mind?
 Measurements are not exact. A ruler has finite resolution; a stopwatch depends on reaction time; the bob may not follow an ideal path.
 
 Distinguish:
-- **resolution:** the smallest increment an instrument displays;
-- **repeatability:** how similar repeated measurements are under similar conditions;
+- **resolution:** the smallest change in the measured quantity that produces a discernible change in the instrument indication; the smallest distinguishable displayed increment is display resolution, not necessarily the resolution of the full measurement system [5];
+- **repeatability:** measurement precision under specified repeatability conditions [6];
 - **random effect:** a source of trial-to-trial variation under similar conditions;
 - **systematic effect:** a consistent influence that may bias results, such as measuring from the wrong reference point;
 - **model limitation:** the idealized equation omits effects present in the real setup.
@@ -240,7 +244,7 @@ Your job:
 
 ### Task C — Verify an analysis
 
-Give the agent your actual table and ask it to calculate periods, means, a T²-versus-L fit, units, and residuals.
+If you collected physical data, give the agent your actual table; otherwise use the explicitly invented example, retaining its source label. Ask it to calculate periods, means, a T²-versus-L fit, units, and residuals.
 
 Then independently verify at least:
 - one period calculation;
@@ -361,7 +365,7 @@ Assess each dimension separately. A polished report is not enough.
 **Minimum completion evidence**
 - an investigation plan;
 - an initial prediction or explanation completed before agent assistance;
-- a traceable data record or a clearly labeled alternative dataset;
+- a traceable physical data record or a clearly labeled alternative dataset (the alternative demonstrates analysis but does not demonstrate physical data collection);
 - at least one graph or structured analysis;
 - a conclusion with limitations;
 - a critique of one agent response;
@@ -385,16 +389,20 @@ Write short answers:
 3. Tate, D. R. (1969). *Gravity Measurements and the Standards Laboratory*, National Bureau of Standards Technical Note 491, §§5–6. This note distinguishes local gravity values from the conventional standard-gravity value 9.80665 m/s²: https://nvlpubs.nist.gov/nistpubs/Legacy/TN/nbstechnicalnote491.pdf
 4. Joint Committee for Guides in Metrology (JCGM). (2012). *International Vocabulary of Metrology — Basic and General Concepts and Associated Terms (VIM)*, 3rd edition, entry 2.26, “Measurement uncertainty” (JCGM 200:2012). This is the source for the formal definition of measurement uncertainty used above: https://jcgm.bipm.org/vim/en/2.26.html
 
+5. JCGM (2012), *International Vocabulary of Metrology*, entry 4.14, “Resolution”: https://jcgm.bipm.org/vim/en/4.14.html; see also entry 4.15, display resolution: https://jcgm.bipm.org/vim/en/4.15.html (checked 2026-11-30).
+6. JCGM (2012), *International Vocabulary of Metrology*, entry 2.21, “Measurement repeatability”: https://jcgm.bipm.org/vim/en/2.21.html (checked 2026-11-30).
+
 The value 9.81 m/s² is a rounded reference for classroom calculations, not a claim that local gravity is exactly the same everywhere. NIST's historical technical note explains the distinction between local gravity and the conventional standard-gravity value [3]. The ideal period equation is standard introductory mechanics, subject to the assumptions stated above.
 
 **Source-maintenance note:** the OpenStax pendulum derivation, NIST uncertainty terminology, and standard-versus-local gravity reference were checked against the cited sections on 2026-11-09. These are source checks, not independent subject-matter review. A qualified reviewer must still assess the full tutorial, its experimental advice, and its suitability for the intended learners before publication.
 
 ## 13. Review record
 
-- Authoring status: instructional draft, version 0.2.3
+- Authoring status: instructional draft, version 0.2.4
 - Agent-assisted source and structure check: 2026-11-09; OpenStax pendulum derivation, NIST uncertainty terminology, and standard/local gravity reference checked against cited sections
 - Supplemental agent-assisted source check: 2026-11-16; VIM 2.26 definition verified, and OpenStax small-angle precision wording clarified
 - Reproducible arithmetic companion added: 2026-11-23; inputs are invented and explicitly *not* physical data; independent executable and physical reproducibility review still pending
+- Agent-assisted terminology and procedure check: 2026-11-30; VIM 2.21, 4.14 and 4.15 checked; clarified full-cycle timing, prerequisites, and evidence routes. Physical-run and learner-pilot protocol added, not executed.
 - Independent subject-matter review: pending
 - Independent learning-design review: pending
 - Learner pilot: pending
