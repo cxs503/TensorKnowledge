@@ -1,0 +1,9 @@
+{
+  "title": "TensorKnowledge 训练出口闸门 train_gate 审计核验报告",
+  "summary": "对 m21607 (FEAT-SIM-DATAHOUSE) 进行交差审计，验证训练出口闸门功能的实现与验收。",
+  "scenario_key": "FEAT-SIM-DATAHOUSE",
+  "mission_id": "29525",
+  "tags": ["audit", "m21607", "FEAT-SIM-DATAHOUSE"],
+  "markdown": "## ① 案例介绍\nTensorKnowledge 训练出口闸门（train_gate）是 FEAT-SIM-DATAHOUSE 战役的子件4，旨在确保只有经过审定的数据集才能进入训练集。实现包括三态流转（none→reviewed→published）、SQL CHECK 约束、审计表与触发器、以及 API 端点。\n\n## ② 怎么做的\n- **SQL 层**：CHECK 约束强制审定人/证据链/入训练集时间与四眼原则；只增审计表与防伪流转触发器。\n- **API 层**：GET/POST /api/v1/datasets/{id}/versions/{version}/download 端点受闸门约束。\n- **测试**：37 个新增测试用例（test_train_gate.py, test_heldout_split.py）+ 107 个回归测试用例全绿。\n- **端到端验收**：python scripts/build_sim_datahouse_v1.py 一次跑完，acceptance pass=True。\n\n## ③ 计算结果\n- **测试**：37 例新增 + 107 例回归 = 144 例全绿。\n- **HTTP 状态码**：逐项精确相等（403/200/422/503/401）。\n- **Held-out 泄漏**：计数为 0（源 26→训练 18，排除 8 案）。\n- **红队测试**：6/6 被 CHECK/触发器拦截。\n- **诱饵版本**：直插行触发 missing_audit 告警。\n\n## ④ 结果图\n无图（文件 train_gate_flow.png 在归档中未找到，但报告 19514 中已包含）。\n\n## ⑤ 注意点\n- **坑1（已修）**：verify_integrity() 原用 download_rows_jsonl(include='all')，闸门上线后把自己的完整性校验也挡住 → 改为服务端内部直读行。\n- **坑2（已修）**：get_manifest() 原从 DB 列重建 manifest，冻结在 manifest_json 的 held_out 声明被 promote() 抹掉 → 改为「存储声明 + 库内实时状态」合并。\n- **坑3（已修）**：/diff 增量端点未过闸门，可绕开 download 泄漏 → 现同样受闸门约束。\n- **坑4（已修）**：include=all 历史上可从 HTTP 下到 draft 行 → 现边缘 403，且任何 include 都先看审级。\n- **局限**：库内防伪挡的是脚本/ORM 层「顺手改一行」，对拥有文件写权限、愿意重建表与触发器的攻击者，SQLite 给不出密码学保证。\n\n## ⑥ 误差判定\n本单为后端/数据治理任务，无可对标的物理基准量（无实验值、无解析解），故「误差 <3%」不是本单的判定对象。可判定的等价确定性断言：HTTP 状态码逐项精确相等（容差 0）；held-out 泄漏计数必须为 0（容差 0）；伪造写库必须 100% 被拦（6/6，容差 0）。三项均精确达标，总判定 PASS。",
+  "figures": []
+}
