@@ -1,0 +1,125 @@
+{
+ "T1_impl_files": {
+  "ok": true,
+  "files": {
+   "ke/clean.py": true,
+   "scripts/cleaning_ab_rules.py": true,
+   "scripts/cleaning_audit_sample.py": true,
+   "tests/test_kbm_clean.py": true,
+   "docs/kbm-clean-w1.md": true
+  }
+ },
+ "T2_pytest": {
+  "ok": true,
+  "rc": 0,
+  "tail": "14 passed, 1 xfailed, 1 warning in 2.51s"
+ },
+ "T3_c1_two_run": {
+  "ok": true,
+  "run1_sha16": "d70a4da9a50eeaab",
+  "run2_sha16": "d70a4da9a50eeaab",
+  "items": 346,
+  "excluded": 2
+ },
+ "T4_c3_verify_current": {
+  "ok": true,
+  "rc": 0,
+  "out": "[OK] ledger=346 items, excluded=2, bytes_in=20635549, ledger_sha256=d70a4da9a50eeaab… 复算一致"
+ },
+ "T5_orig_knowledge": {
+  "ok": true,
+  "rows": 286,
+  "expected_rows": 286,
+  "sha16": "432f5c1d55ffef67",
+  "summary_sha16": "432f5c1d55ffef67",
+  "items_scanned": 286,
+  "excluded": 2,
+  "bytes_in": 19375759,
+  "bytes_out": 19374471
+ },
+ "T5_orig_reports": {
+  "ok": true,
+  "rows": 9504,
+  "expected_rows": 9504,
+  "sha16": "22d17ad5b143bcc4",
+  "summary_sha16": "22d17ad5b143bcc4",
+  "items_scanned": 9504,
+  "excluded": 388,
+  "bytes_in": 88717319,
+  "bytes_out": 87609351
+ },
+ "T5_orig_artifacts": {
+  "ok": true
+ },
+ "T6_c3_verify_orig_reports": {
+  "ok": true,
+  "rc": 0,
+  "out": "[OK] ledger=9504 items, excluded=388, bytes_in=88717319, ledger_sha256=22d17ad5b143bcc4… 复算一致"
+ },
+ "T7_source_anchoring_sample": {
+  "ok": true,
+  "matched": 5,
+  "n": 5,
+  "detail": [
+   {
+    "id": 5294,
+    "match": true,
+    "decision": "kept"
+   },
+   {
+    "id": 9857,
+    "match": true,
+    "decision": "kept"
+   },
+   {
+    "id": 9787,
+    "match": true,
+    "decision": "excluded"
+   },
+   {
+    "id": 10480,
+    "match": true,
+    "decision": "kept"
+   },
+   {
+    "id": 13399,
+    "match": true,
+    "decision": "kept"
+   }
+  ]
+ },
+ "T8_benchmark_table": {
+  "ok": true,
+  "rows": [],
+  "n": 0,
+  "note": "0 rows: 该锚点无登记基准案例；本单判据为等式型不变量（C1-C4），非基准表容差型"
+ },
+ "T9_integration_callers": {
+  "ok": true,
+  "product_path_callers": [],
+  "note": "仅 tests/test_kbm_clean.py 导入；ke/cli.py、ke/api.py 无引用"
+ },
+ "T10_report_six_sections": {
+  "ok": true,
+  "n": 6,
+  "sections": [
+   "## ① 案例介绍（对象与参数）",
+   "## ② 方法与实现",
+   "## ③ 计算结果（全部由工件 JSON 程序化注入）",
+   "## ④ 结果图",
+   "## ⑤ 注意点（坑与局限）",
+   "## ⑥ 误差判定（逐项 vs 判据）"
+  ]
+ },
+ "T11_ab_artifact": {
+  "ok": true,
+  "values": {
+   "excluded_a": 1813,
+   "excluded_b": 388,
+   "rescued": 1444,
+   "rescued_with_unit_evidence": 33,
+   "rescued_with_eq_evidence": 2,
+   "newly_excluded": 19
+  }
+ }
+}
