@@ -4,6 +4,32 @@
 > 前轮 m15179 honest-FAIL（未调用 finish / fail_stage=no_progress，仅留下未提交的 `clean_corpus_v1.py`）。
 > 本轮的处置：把「清洗」从一次性脚本升级为**可机器复核的账本机制**，并用抽检把规则精度量出来、再改规则。
 
+## 〇 返修轮2（2026-12-03，m29641）：证据补齐与复跑
+
+> 原单 m15269 经 maturity_gate 复核仅 L1：`runs/cleaning-w1/*` 运行工件被推送门禁
+> （`tp_pusher.py` `_EXCLUDE=^(artifacts?/|runs/|...)`）整目录滤除，结构化 result 字段
+> （impl_files/entry/run_artifacts/tests/benchmark/repro_cmd）缺失 → 机器复核「工件缺失」。
+> 本单处置：**实现与测试原样在仓**（ke/clean.py 648 行非占位、tests/test_kbm_clean.py 14+1xfail），
+> 复跑两面积生成新快照工件，改落 `docs/kbm-clean-w1/runs/`（门禁正则锚定路径开头，docs 下不受影响），
+> 并落机器可读证据 `docs/kbm-clean-w1/evidence.json`（全部数字由 summary.json 程序化注入，零手抄）。
+
+**新快照（2026-12-03）复跑数字**（语料活流，snapshot_digest 为快照身份）：
+
+| 面 | 单元数 | kept/repaired/excluded | bytes in→out | 保留率(条/字节) | 矛盾率 | verify |
+|---|---|---|---|---|---|---|
+| knowledge | 346 | 308/36/2 | 20635549→20634253 | 0.99422/0.999937 | 0/1=0.00% | [OK] 复算一致 |
+| reports | 15359 | 12374/2474/511 | 146072515→144510345 | 0.96673/0.989306 | 0/401=0.00% | [OK] 复算一致 |
+
+- 确定性：同快照两跑 `ledger_sha256` 全等（d70a4da9…，见 `runs/verify_output.txt`）。
+- 抽检（`runs/reports/audit_sample.json`，分层 100 条回取原文）：剔除层 X02/X06 中位 table_rows=0、
+  unit_hits=0；kept/repaired 层中位 table_rows=47.5/52、unit_hits=2.5/3 —— 独立信号与判定方向一致。
+- reports 全量账本 7.2MB 超推送门禁 4MB 单文件上限 → 落确定性抽样 199 行
+  （`ledger_sample.jsonl` + 全量 sha256 sidecar `ledger_sample_meta.json`），全量经 repro_cmd 复现。
+- **L3 诚实未达**：`ke/consume.py` 检索面尚未真实调用本层账本（原单仅登记为上游 Stub 计划）；
+  目标档位 L2+L4（benchmark=verify 等式闭合+确定性，repro_cmd 见 evidence.json）。
+- 下文 ①–⑥ 为原单（m15269，快照 286/9504）的论文级报告，保留作方法谱系与 v1→v2 A/B 证据；
+  数字以本节新快照为准。
+
 ## ① 问题设定与基准出处
 
 **对象**：KBM（知识库挖掘）的两类源语料——

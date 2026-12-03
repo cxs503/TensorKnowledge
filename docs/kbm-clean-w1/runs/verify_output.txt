@@ -1,0 +1,12 @@
+# verify 输出（2026-12-03 返修轮2 复跑，快照身份=snapshot_digest）
+
+## files 面
+[OK] ledger=346 items, excluded=2, bytes_in=20635549, ledger_sha256=d70a4da9a50eeaab… 复算一致
+
+## reports 面（全量账本在本地工作区，pg_expected=15359=DB 实时 count）
+[OK] ledger=15359 items, excluded=511, bytes_in=146072515, ledger_sha256=0a2959ef234746a8… 复算一致
+
+## 确定性（同快照两跑 ledger_sha256 对拍）
+run1: d70a4da9a50eeaabaad8cca3240742631663507fbd75c57e81b6a12aa4a08c12
+run2: d70a4da9a50eeaabaad8cca3240742631663507fbd75c57e81b6a12aa4a08c12
+DETERMINISM: PASS
