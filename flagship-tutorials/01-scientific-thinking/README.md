@@ -1,7 +1,7 @@
 # Scientific Thinking: From Observation to Explanation
 
 **Status:** draft  
-**Version:** 0.2.4  
+**Version:** 0.2.5  
 **Audience:** curious learners; no specialist science background required  
 **Estimated time:** 3–5 hours, plus optional follow-up investigation  
 **Domains:** Cognitive Foundations; Evidence and Reality; Models and Principles; Creativity and Discovery  
@@ -122,7 +122,7 @@ Timing multiple oscillations reduces the relative effect of stopwatch reaction t
 - timer type or app, displayed resolution, number of cycles per timing, and number of repeats;
 - every raw trial time, any excluded trial and the reason for exclusion;
 - formulas, rounding, graph axes and units, fitting method, and whether the fitted intercept was free or fixed;
-- whether values are learner measurements, a published dataset, or simulated data.
+- whether values are learner measurements, external observations (cite the dataset and its origin), simulation outputs, or invented illustrative values. Record the origin of each input separately.
 
 Keep raw observations separate from calculated periods and fitted results. Do not silently delete inconvenient trials. Use the [physical-run and learner-pilot protocol](PILOT_PROTOCOL.md) for a blank acquisition record, independent-review requirements, and a proposed formative pilot. It has not yet been executed.
 
@@ -141,7 +141,7 @@ Use a table like this. Do not fill missing measurements with guesses.
 
 Calculate each trial's period by dividing its 10-cycle time by 10. Calculate the mean period from the repeated period estimates.
 
-If you cannot perform the experiment, you may use a published dataset or a clearly labeled simulated dataset to practice analysis. Never describe simulated or illustrative values as measurements you collected.
+If you cannot perform the experiment, use a traceable external dataset, clearly labeled simulation output, or the invented arithmetic example in §4. Preserve the original source classification. Only real observations can support an empirical conclusion; the alternative route does not establish your own physical measurement competence.
 
 ### 3.6 Analyze before explaining
 
@@ -257,14 +257,11 @@ A script that runs successfully can still calculate the wrong quantity. An agent
 
 ### Failure challenge
 
-Ask the agent to review a deliberately flawed report in which the learner:
-- times one swing only;
-- changes both length and release angle;
-- reports simulated values as experimental measurements;
-- claims that agreement proves the model universally;
-- omits units.
+First read this fixed, deliberately fictional report without an agent:
 
-Can you identify every defect and explain its consequence?
+> I changed the string length from 0.25 to 0.70 and the release angle from 5° to 30°. I timed a single oscillation at each setting and did not repeat the timings. I replaced one missing timing with a simulated value but labeled all values as laboratory measurements. My table gives lengths and times without units. Since my plotted points look close to a line, the equation is proven for all pendulums.
+
+Identify each limitation or error, explain its consequence, and propose a correction. A single-cycle timing is not inherently invalid; here its limited precision and absence of repeats should be discussed separately from the confounded design, missing units, false provenance, and overgeneralized conclusion. Record your initial answer before asking an agent to critique the same report. Then identify any issue the agent missed or overstated. The fixed report is an invented assessment prompt, not a record of a learner or an agent run.
 
 ## 7. Practice: test your understanding
 
@@ -346,9 +343,9 @@ Assess each dimension separately. A polished report is not enough.
 | Distinguish observation, interpretation, hypothesis, model, and conclusion | Classification check above, with reasons for at least two classifications |
 | Turn curiosity into a precise question | Transfer plan states a focused, investigable question |
 | Define variables and design a fair, repeatable test | Investigation plan defines variables, operational measurements, controls, and repeat procedure |
-| Collect and inspect data, including uncertainty | Raw trial record, calculated periods, graph, and discussion of variation and possible bias |
+| Collect and inspect data, including uncertainty | Physical route: raw trial record, calculated periods, graph, variation and possible bias. Alternative route: traceable input and analysis only; mark physical collection not assessed. |
 | Construct a model and state assumptions | Explanation of the simple-pendulum model, its assumptions, and the T²–L relation |
-| Compare predictions with observations | T and T² plots, fitted-line interpretation, residual inspection, and bounded conclusion |
+| Compare predictions with observations | T and T² plots, fitted-line interpretation, residual inspection, and bounded conclusion. For simulated or invented inputs, assess analysis and model interpretation, not empirical corroboration. |
 | Use an agent while independently checking its work | Failure challenge plus independently checked calculation/source claims and a short agent-use record |
 | Transfer the process and explain what remains unknown | Transfer challenge and reflection identify changed assumptions, evidence needed, and next question |
 
@@ -360,7 +357,9 @@ Assess each dimension separately. A polished report is not enough.
 | Model | Formula repeated without meaning | Assumptions and predictions explained | Model is tested, bounded, and compared with alternatives |
 | Judgment | Accepts results uncritically | Conclusions match evidence | Actively seeks disconfirming evidence |
 | Agent use | Copies output | Verifies important claims | Uses agent critique to improve inquiry and documents errors |
-| Creation | Repeats a procedure | Proposes a testable extension | Produces and validates a meaningful new result |
+| Creation | Repeats a procedure | Proposes a testable extension | Justifies an original extension and specifies discriminating evidence and failure criteria; report actual execution and validation separately, if performed. |
+
+**Scoring rule:** record the route, assistance used, and an evidence reference for each outcome. Use `not assessed` when the activity does not test that outcome; never convert missing evidence into either a pass or a failure. Score the seven rubric dimensions separately. In particular, distinguish proposing an extension from executing and validating it. These are proposed scoring rules, pending independent learning-design review and a real pilot.
 
 **Minimum completion evidence**
 - an investigation plan;
@@ -398,11 +397,12 @@ The value 9.81 m/s² is a rounded reference for classroom calculations, not a cl
 
 ## 13. Review record
 
-- Authoring status: instructional draft, version 0.2.4
+- Authoring status: instructional draft, version 0.2.5
 - Agent-assisted source and structure check: 2026-11-09; OpenStax pendulum derivation, NIST uncertainty terminology, and standard/local gravity reference checked against cited sections
 - Supplemental agent-assisted source check: 2026-11-16; VIM 2.26 definition verified, and OpenStax small-angle precision wording clarified
 - Reproducible arithmetic companion added: 2026-11-23; inputs are invented and explicitly *not* physical data; independent executable and physical reproducibility review still pending
 - Agent-assisted terminology and procedure check: 2026-11-30; VIM 2.21, 4.14 and 4.15 checked; clarified full-cycle timing, prerequisites, and evidence routes. Physical-run and learner-pilot protocol added, not executed.
+- Assessment alignment revision: 2026-12-07; fixed fictional critique prompt, independent-first response, origin-aware evidence routes and explicit not-assessed rule. No learner results or independent review asserted.
 - Independent subject-matter review: pending
 - Independent learning-design review: pending
 - Learner pilot: pending
