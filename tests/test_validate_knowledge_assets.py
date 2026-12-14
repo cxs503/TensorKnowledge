@@ -285,3 +285,39 @@ def test_verify_sediment_reports_a_missing_dependency_as_env_failure(tmp_path: P
     assert "env:dependency" in proc.stdout
     assert "requirements-validation.txt" in proc.stdout
     assert "traceback" not in proc.stdout.lower()
+
+# Synthetic metadata fixtures only: no actual review or learner participation.
+@pytest.mark.parametrize("status", ["approved", "validated"])
+def test_tutorial_release_requires_review_and_real_pilot_records(tmp_path, monkeypatch, status):
+    monkeypatch.setattr(validator, "ROOT", tmp_path)
+    item = {"status": status, "version": "1.0.0", "path": "README.md"}
+    errors = []
+    validator.check_tutorial_release(item, tmp_path / "tutorial.json", errors)
+    assert any("learner_pilot=passed" in e for e in errors)
+    assert any("learner_pilot report" in e for e in errors)
+    assert any("match the tutorial version" in e for e in errors)
+
+
+def test_tutorial_release_structural_checks_do_not_certify_truth(tmp_path, monkeypatch):
+    monkeypatch.setattr(validator, "ROOT", tmp_path)
+    gates = ("domain_review", "learning_design_review", "learner_pilot")
+    item = {"status": "validated", "version": "1.0.0", "path": "README.md",
+            "review": {gate: "passed" for gate in gates},
+            "validation_evidence": {"assessed_version": "1.0.0"}}
+    for gate in gates:
+        name = gate + ".md"
+        (tmp_path / name).write_text("Synthetic fixture only; not a real report.")
+        item["validation_evidence"][gate + "_report"] = name
+    errors = []
+    validator.check_tutorial_release(item, tmp_path / "tutorial.json", errors)
+    assert not errors  # Structural success alone is deliberately not certification.
+    item["validation_evidence"]["learner_pilot_report"] = "domain_review.md"
+    item["validation_evidence"]["assessed_version"] = "0.9.0"
+    errors = []
+    validator.check_tutorial_release(item, tmp_path / "tutorial.json", errors)
+    assert any("distinct report" in e for e in errors)
+    assert any("match the tutorial version" in e for e in errors)
+    item["status"] = "draft"
+    errors = []
+    validator.check_tutorial_release(item, tmp_path / "tutorial.json", errors)
+    assert not errors
