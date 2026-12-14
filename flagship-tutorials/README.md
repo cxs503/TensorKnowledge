@@ -25,7 +25,7 @@ Prioritize tutorials that teach transferable foundations; can be practiced with 
 
 ## Status convention
 
-Use proposed, draft, in-review, piloted, validated, or deprecated. A tutorial is not validated merely because it is published or an agent reports completion.
+Use proposed, draft, in-review, piloted, validated, or deprecated in the portfolio. Machine metadata uses `pilot` for the pilot stage and retains `approved` as a legacy alias of `validated`, subject to identical evidence gates. See [content governance](../governance/content-quality.md). A tutorial is not validated merely because it is published or an agent reports completion.
 
 ## Cross-disciplinary pilot
 
