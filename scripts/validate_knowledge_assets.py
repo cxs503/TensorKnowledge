@@ -76,6 +76,36 @@ def check_version(item: dict, path: Path, errors: list[str]) -> None:
         errors.append(f"{path.relative_to(ROOT)}: invalid semantic version {version!r}; expected MAJOR.MINOR.PATCH")
 
 
+def check_tutorial_release(item: dict, path: Path, errors: list[str]) -> None:
+    """Reject unsupported release metadata; do not certify the reports' truth."""
+    if item.get("status") not in ("approved", "validated"):
+        return
+    label = path.relative_to(ROOT)
+    review = item.get("review")
+    review = review if isinstance(review, dict) else {}
+    evidence = item.get("validation_evidence")
+    evidence = evidence if isinstance(evidence, dict) else {}
+    if evidence.get("assessed_version") != item.get("version") or not evidence.get("assessed_version"):
+        errors.append(f"{label}: release evidence must match the tutorial version")
+    seen = set()
+    for gate in ("domain_review", "learning_design_review", "learner_pilot"):
+        if review.get(gate) != "passed":
+            errors.append(f"{label}: release requires {gate}=passed")
+        ref = evidence.get(gate + "_report")
+        if not isinstance(ref, str) or not ref.strip() or Path(ref).is_absolute():
+            errors.append(f"{label}: release requires a repository-relative {gate} report")
+            continue
+        report = (ROOT / ref).resolve()
+        if not report.is_relative_to(ROOT) or not report.is_file():
+            errors.append(f"{label}: {gate} report is missing or escapes repository")
+            continue
+        if report in seen or report == path.resolve() or report == (ROOT / item.get("path", "")).resolve():
+            errors.append(f"{label}: {gate} needs a distinct report, not tutorial content or metadata")
+        seen.add(report)
+        if report.stat().st_size == 0:
+            errors.append(f"{label}: {gate} report is empty")
+
+
 def main() -> int:
     errors: list[str] = []
     nodes: dict[str, tuple[Path, dict]] = {}
@@ -130,6 +160,7 @@ def main() -> int:
             else:
                 tutorials[asset_id] = path
             check_version(item, path, errors)
+            check_tutorial_release(item, path, errors)
             for source_index, source in enumerate(item.get("sources", []), start=1):
                 if not isinstance(source, dict):
                     errors.append(f"{path.relative_to(ROOT)}: source {source_index} must be an object")
