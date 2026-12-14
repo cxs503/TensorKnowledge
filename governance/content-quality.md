@@ -16,10 +16,18 @@ Important claims are supported by suitable sources. Equations, code, examples, u
 Exercises work as described. Data, code, and instructions are available and appropriately licensed. Expected results and common failure modes are documented. Learner tasks require active reasoning.
 
 ### Gate 4 — Learning effectiveness
-Assessment maps to outcomes. A learner pilot or structured expert walkthrough is completed. Confusion points and failure patterns are recorded. Revisions respond to evidence, not only author preference.
+Assessment maps to outcomes. A real learner pilot is mandatory before validation; a structured expert walkthrough can supplement but cannot replace it. Confusion points and failure patterns are recorded. Revisions respond to evidence, not only author preference.
 
 ### Gate 5 — Publication and maintenance
 Sources, version, review status, and change history are visible. Accessibility and privacy have been considered. A maintenance owner or review trigger is identified.
+
+## Validation status and evidence
+
+A tutorial may be labeled `validated` only after qualified independent subject-matter review, learning-design review, and a real learner pilot have passed and are documented for the assessed tutorial version, with all other applicable gates satisfied. The legacy machine-readable status `approved` is subject to the same rule; it is not an alternative release route.
+
+For either release status, `tutorial.json` must carry `validation_evidence`: the assessed version and distinct repository-relative files for the domain review, learning-design review, and learner-pilot report. Reports must identify the assessed revision, independent reviewer or pilot methodology, findings, limitations, and disposition. Public pilot reports must be de-identified; confidential raw records remain outside the public repository. A plan, empty template, invented dataset, or agent self-review is not an acceptable report.
+
+The automatic gate checks metadata, file existence and version consistency only. It cannot establish reviewer qualifications, independence, actual participation, or report truthfulness. Those remain human acceptance responsibilities.
 
 ## Agent production policy
 
