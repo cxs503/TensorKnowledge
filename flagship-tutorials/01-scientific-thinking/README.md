@@ -1,7 +1,7 @@
 # Scientific Thinking: From Observation to Explanation
 
 **Status:** draft  
-**Version:** 0.2.5  
+**Version:** 0.2.6  
 **Audience:** curious learners; no specialist science background required  
 **Estimated time:** 3–5 hours, plus optional follow-up investigation  
 **Domains:** Cognitive Foundations; Evidence and Reality; Models and Principles; Creativity and Discovery  
@@ -109,8 +109,8 @@ This is a model, not a law that applies under every condition. It assumes a poin
 4. Release without pushing.
 5. Start timing at a crossing of a reference mark near equilibrium, count that crossing as zero, and stop at the tenth subsequent crossing in the same direction. Opposite-direction crossings are not full cycles.
 6. Divide the total time by 10 to estimate the period.
-7. Repeat at least three times at the same length.
-8. Repeat for several lengths, for example 0.25 m, 0.40 m, 0.55 m, and 0.70 m.
+7. Plan at least three attempts per length, for example 0.25 m, 0.40 m, 0.55 m, and 0.70 m. When feasible, shuffle the order of the four lengths separately for each round and record that planned order.
+8. Record actual acquisition order and any deviations. If you instead collect all readings in increasing length order, a change over time may be difficult to distinguish from a length effect [7]. See the pilot protocol for the proposed three-block design.
 9. Record unexpected events, such as a collision, a moving pivot, or a missed count.
 
 Timing multiple oscillations reduces the relative effect of stopwatch reaction time when the start/stop delay is small compared with the total timing interval. Repetition helps reveal variability; it does not automatically remove a consistent bias.
@@ -120,7 +120,7 @@ Timing multiple oscillations reduces the relative effect of stopwatch reaction t
 - how length is measured (pivot to bob centre), and the ruler's smallest displayed increment;
 - how the release angle is set, how the bob is released without a push, and the point/direction used to start and stop timing;
 - timer type or app, displayed resolution, number of cycles per timing, and number of repeats;
-- every raw trial time, any excluded trial and the reason for exclusion;
+- every raw trial time and actual length, acquisition order, any excluded trial and the reason for exclusion;
 - formulas, rounding, graph axes and units, fitting method, and whether the fitted intercept was free or fixed;
 - whether values are learner measurements, external observations (cite the dataset and its origin), simulation outputs, or invented illustrative values. Record the origin of each input separately.
 
@@ -163,7 +163,8 @@ Before interpreting the slope, check:
 - Is the swing angle small?
 - Are repeated trials reasonably consistent?
 - Are there outliers with documented causes?
-- Does the fitted line show a systematic pattern in its residuals?
+- Does the fitted line show a systematic pattern in its residuals against length?
+- For real data, do trial-level residuals change with acquisition order? Use the procedure in the pilot protocol and note that a monotonically ordered length schedule can confound time drift and length effects [7]. A plot without an obvious pattern does not establish absence of drift.
 
 Do not force a line through the origin simply because the ideal equation predicts it. First inspect whether the intercept is consistent with measurement uncertainty and the experimental setup.
 
@@ -343,7 +344,7 @@ Assess each dimension separately. A polished report is not enough.
 | Distinguish observation, interpretation, hypothesis, model, and conclusion | Classification check above, with reasons for at least two classifications |
 | Turn curiosity into a precise question | Transfer plan states a focused, investigable question |
 | Define variables and design a fair, repeatable test | Investigation plan defines variables, operational measurements, controls, and repeat procedure |
-| Collect and inspect data, including uncertainty | Physical route: raw trial record, calculated periods, graph, variation and possible bias. Alternative route: traceable input and analysis only; mark physical collection not assessed. |
+| Collect and inspect data, including uncertainty | Physical route: raw trial record including acquisition order, calculated periods, graph, variation and possible bias. Alternative route: traceable input and analysis only; mark physical collection not assessed. |
 | Construct a model and state assumptions | Explanation of the simple-pendulum model, its assumptions, and the T²–L relation |
 | Compare predictions with observations | T and T² plots, fitted-line interpretation, residual inspection, and bounded conclusion. For simulated or invented inputs, assess analysis and model interpretation, not empirical corroboration. |
 | Use an agent while independently checking its work | Failure challenge plus independently checked calculation/source claims and a short agent-use record |
@@ -391,18 +392,21 @@ Write short answers:
 5. JCGM (2012), *International Vocabulary of Metrology*, entry 4.14, “Resolution”: https://jcgm.bipm.org/vim/en/4.14.html; see also entry 4.15, display resolution: https://jcgm.bipm.org/vim/en/4.15.html (checked 2026-11-30).
 6. JCGM (2012), *International Vocabulary of Metrology*, entry 2.21, “Measurement repeatability”: https://jcgm.bipm.org/vim/en/2.21.html (checked 2026-11-30).
 
+7. NIST/SEMATECH, *e-Handbook of Statistical Methods*, §4.4.4.3, “How can I tell if there was drift in the measurement process?” (accessed 2026-12-21): https://itl.nist.gov/div898/handbook/pmd/section4/pmd443.htm — supports acquisition-order diagnostics and the confounding limitation of monotonically ordered predictors.
+
 The value 9.81 m/s² is a rounded reference for classroom calculations, not a claim that local gravity is exactly the same everywhere. NIST's historical technical note explains the distinction between local gravity and the conventional standard-gravity value [3]. The ideal period equation is standard introductory mechanics, subject to the assumptions stated above.
 
 **Source-maintenance note:** the OpenStax pendulum derivation, NIST uncertainty terminology, and standard-versus-local gravity reference were checked against the cited sections on 2026-11-09. These are source checks, not independent subject-matter review. A qualified reviewer must still assess the full tutorial, its experimental advice, and its suitability for the intended learners before publication.
 
 ## 13. Review record
 
-- Authoring status: instructional draft, version 0.2.5
+- Authoring status: instructional draft, version 0.2.6
 - Agent-assisted source and structure check: 2026-11-09; OpenStax pendulum derivation, NIST uncertainty terminology, and standard/local gravity reference checked against cited sections
 - Supplemental agent-assisted source check: 2026-11-16; VIM 2.26 definition verified, and OpenStax small-angle precision wording clarified
 - Reproducible arithmetic companion added: 2026-11-23; inputs are invented and explicitly *not* physical data; independent executable and physical reproducibility review still pending
 - Agent-assisted terminology and procedure check: 2026-11-30; VIM 2.21, 4.14 and 4.15 checked; clarified full-cycle timing, prerequisites, and evidence routes. Physical-run and learner-pilot protocol added, not executed.
 - Assessment alignment revision: 2026-12-07; fixed fictional critique prompt, independent-first response, origin-aware evidence routes and explicit not-assessed rule. No learner results or independent review asserted.
+- Experimental-design revision: 2026-12-21; proposed shuffled length blocks, recorded actual acquisition order, and distinguished mean-fit residuals from trial-level time-order diagnostics. No measurements or review outcomes asserted.
 - Independent subject-matter review: pending
 - Independent learning-design review: pending
 - Learner pilot: pending
