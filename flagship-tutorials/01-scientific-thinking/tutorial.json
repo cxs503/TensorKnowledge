@@ -3,7 +3,7 @@
   "title": "Scientific Thinking: From Observation to Explanation",
   "path": "flagship-tutorials/01-scientific-thinking/README.md",
   "status": "draft",
-  "version": "0.2.5",
+  "version": "0.2.6",
   "domains": [
     "cognitive-foundations",
     "evidence-and-reality",
@@ -23,10 +23,13 @@
   ],
   "learning_outcomes": [
     "Distinguish observation, interpretation, hypothesis, model, and conclusion.",
-    "Design a repeatable investigation and measurement plan.",
-    "Compare model predictions with observations and communicate uncertainty.",
-    "Use agent assistance while independently checking its output.",
-    "Transfer inquiry practices to a new question and create a defensible next investigation."
+    "Turn curiosity into a precise, investigable question.",
+    "Define variables and design a fair, repeatable test, retaining acquisition order.",
+    "Collect and inspect data, including uncertainty and possible sources of error; physical collection is not assessed on alternative routes.",
+    "Construct a simple mathematical model and state its assumptions.",
+    "Compare predictions with observations, retaining inconvenient results; for invented or simulated inputs assess analysis, not empirical corroboration.",
+    "Use an AI agent while independently checking its work.",
+    "Transfer inquiry to a new question and explain what remains unknown."
   ],
   "activities": [
     "Pendulum investigation",
@@ -35,7 +38,8 @@
     "Independent transfer investigation",
     "Invented pendulum data: reproducible arithmetic and source classification",
     "Physical-run and formative learner-pilot protocol (proposed, not executed)",
-    "Fixed fictional report critique: independent first response and agent comparison; route-aware assessment"
+    "Fixed fictional report critique: independent first response and agent comparison; route-aware assessment",
+    "Proposed shuffled acquisition blocks and trial-level residual diagnostics for real data (not executed)"
   ],
   "assessment_dimensions": [
     "understanding",
@@ -119,6 +123,16 @@
       "url": "https://jcgm.bipm.org/vim/en/2.21.html",
       "identifier": "JCGM 200:2012",
       "supports": "Repeatability is precision under specified repeatability conditions."
+    },
+    {
+      "citation": "NIST/SEMATECH. e-Handbook of Statistical Methods, §4.4.4.3, How can I tell if there was drift in the measurement process?",
+      "author": "NIST/SEMATECH",
+      "publication_date": "n.d.",
+      "source_type": "government statistical methods handbook",
+      "section": "4.4.4.3",
+      "accessed": "2026-12-21",
+      "url": "https://itl.nist.gov/div898/handbook/pmd/section4/pmd443.htm",
+      "supports": "Run-order residual diagnostics and potential confounding of predictor effects with drift when acquisition order is monotonic."
     }
   ],
   "review": {
