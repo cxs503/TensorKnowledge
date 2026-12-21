@@ -1,6 +1,6 @@
 # Tutorial 01: physical experiment and independent learner pilot
 
-**Protocol version:** 0.1.0 · **Prepared:** 2026-11-30 · **Status:** proposed, not executed.
+**Protocol version:** 0.1.1 · **Prepared:** 2026-11-30 · **Status:** proposed, not executed.
 
 This is a collection and review protocol, not an experiment report or a completed learner study. It accompanies the [tutorial](README.md) and its [invented arithmetic example](ILLUSTRATIVE_ANALYSIS.md). No participant, reviewer, experimental result, or pass decision is asserted here.
 
@@ -8,11 +8,11 @@ This is a collection and review protocol, not an experiment report or a complete
 
 Use the equipment and safety guidance in tutorial §3. Record a run ID, tutorial commit SHA, date, setup sketch, bob and pivot geometry, instruments and indicated resolution, length measurement procedure, angle-setting method, and any available calibration information. Do not imply calibration when none was performed.
 
-1. Record the prediction and proposed exclusion rules before collecting data.
+1. Record the prediction, proposed exclusion rules, and acquisition schedule before collecting data. For the proposed four lengths, plan three blocks, each containing all four lengths in an independently shuffled order. Record the planned order and the actual order, including deviations and failed attempts. If changing length repeatedly is impractical, document the alternative schedule and its limitations; a strictly increasing length sequence can confound length effects with drift over time.
 2. Use the same compact bob, pivot, and nominal small release angle across the four proposed lengths. Measure actual length to the bob's centre of mass, not merely the string length; for an approximately uniform symmetric bob its geometric centre is a practical approximation.
 3. Mark a reference near the equilibrium position. Start timing at a crossing in one chosen direction (count zero); stop at the tenth subsequent crossing in that same direction. Record actual cycle count. Restart the bob for each repeat and record the release angle. Keep the swing path clear and stop if the support or bob is insecure.
 4. Record at least three attempted runs per length, including failures, in acquisition order. Do not discard a timing merely because it disagrees with the model. Retain the original record even if excluded from a specific calculation.
-5. Plot period and squared mean period against actual length, and residuals against length. Keep a free-intercept fit separate from any origin-constrained comparison. Record rounding, formulas, data selection, and analysis version. Discuss the limited number of points and plausible effects of the setup; do not equate a small residual or timing spread with a complete uncertainty budget.
+5. Plot mean period and squared mean period against actual length. Fit squared mean period versus length for the introductory analysis; plot the residuals of those four means against length. For a separate acquisition-order diagnostic, calculate each included trial's period from its actual cycle count and elapsed time, then calculate its period-scale residual against the prediction at that trial's measured length (for a fitted squared-period line, take the positive square root only when the prediction is positive). Plot those trial residuals against actual acquisition order, retaining gaps for excluded trials. Do not assign the four averaged residuals invented timestamps. Inspect possible drift without treating a pattern or its absence as conclusive; interpret alongside the schedule and setup. See NIST/SEMATECH §4.4.4.3 below. Keep a free-intercept fit separate from any origin-constrained comparison. Record rounding, formulas, data selection, and analysis version. Discuss the limited number of points and plausible effects of the setup; do not equate a small residual or timing spread with a complete uncertainty budget.
 6. Have a second person repeat the procedure or independently reanalyze the raw records. Record which was done; computational reproduction and physical replication are different activities.
 
 ### Empty acquisition record (copy into a separate run directory)
@@ -53,4 +53,5 @@ Remain `draft` until actual evidence is recorded. A source check, completed temp
 
 - [OpenStax, University Physics Volume 1, §15.4](https://openstax.org/books/university-physics-volume-1/pages/15-4-pendulums): ideal simple-pendulum model and scope; see tutorial source [1]. The protocol is independently authored.
 - [NIST/SEMATECH e-Handbook, §5.6.1.9](https://www.itl.nist.gov/div898/handbook/pri/section6/pri619.htm), accessed 2026-11-30: residual plots as a diagnostic of a fitted model. This source does not validate this pendulum setup.
+- [NIST/SEMATECH e-Handbook, §4.4.4.3](https://itl.nist.gov/div898/handbook/pmd/section4/pmd443.htm), accessed 2026-12-21: acquisition-order residuals and confounding when predictors vary monotonically with time.
 - [JCGM 200:2012, VIM 2.21](https://jcgm.bipm.org/vim/en/2.21.html) and [4.14](https://jcgm.bipm.org/vim/en/4.14.html), accessed 2026-11-30: repeatability and resolution terminology.
