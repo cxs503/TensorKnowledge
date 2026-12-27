@@ -1,5 +1,7 @@
 # TensorKnowledge
 
+**Tensor Vision 2.0 对齐：** 见[本仓知识治理愿景](VISION.md)中的生态权威入口与职责说明。
+
 **AI 时代的知识治理基础设施** — 把信息和经验转化为可追溯、可评估、可复用、可演进的知识资产。
 
 TensorKnowledge 不是文档库、不是向量仓、不是 Agent 私有记忆。它提供**四契约**（claim / evidence / provenance / review-event）治理框架、知识引擎投影与检索服务、以及面向 Agent 应用和物理 AI 训练的双出水口。完整愿景见 [VISION.md](VISION.md)，路线图见 [ROADMAP.md](ROADMAP.md)。

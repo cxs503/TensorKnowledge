@@ -1,5 +1,7 @@
 # TensorKnowledge Vision
 
+**Tensor Vision 2.0 对齐：** [生态愿景与边界总纲](https://github.com/cxs503/TensorPlatform/blob/main/docs/architecture/TENSOR_ECOSYSTEM_AI_ERA_VISION.md)。事件与概念可作为更高层次的候选观测，但只有经现有四契约治理、溯源与独立评审的断言才具有相应知识地位。模型潜态和自动生成关系不等于已验证知识；保留证伪、冲突、版本与损耗。
+
 > **定位**：AI 时代的知识治理基础设施（Knowledge Governance Infrastructure for the AI Era）
 > 不是文档库、不是向量仓、不是 Agent 私有记忆。
 
