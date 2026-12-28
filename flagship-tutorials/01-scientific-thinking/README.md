@@ -1,7 +1,7 @@
 # Scientific Thinking: From Observation to Explanation
 
 **Status:** draft  
-**Version:** 0.2.6  
+**Version:** 0.2.7  
 **Audience:** curious learners; no specialist science background required  
 **Estimated time:** 3–5 hours, plus optional follow-up investigation  
 **Domains:** Cognitive Foundations; Evidence and Reality; Models and Principles; Creativity and Discovery  
@@ -108,7 +108,7 @@ This is a model, not a law that applies under every condition. It assumes a poin
 3. Use a small release angle, for example about 5–10 degrees.
 4. Release without pushing.
 5. Start timing at a crossing of a reference mark near equilibrium, count that crossing as zero, and stop at the tenth subsequent crossing in the same direction. Opposite-direction crossings are not full cycles.
-6. Divide the total time by 10 to estimate the period.
+6. Divide the elapsed time by the actual number of full cycles counted (10 for a completed planned timing). If a missed count cannot be reconstructed, retain the attempted timing and mark it excluded with the reason.
 7. Plan at least three attempts per length, for example 0.25 m, 0.40 m, 0.55 m, and 0.70 m. When feasible, shuffle the order of the four lengths separately for each round and record that planned order.
 8. Record actual acquisition order and any deviations. If you instead collect all readings in increasing length order, a change over time may be difficult to distinguish from a length effect [7]. See the pilot protocol for the proposed three-block design.
 9. Record unexpected events, such as a collision, a moving pivot, or a missed count.
@@ -120,7 +120,7 @@ Timing multiple oscillations reduces the relative effect of stopwatch reaction t
 - how length is measured (pivot to bob centre), and the ruler's smallest displayed increment;
 - how the release angle is set, how the bob is released without a push, and the point/direction used to start and stop timing;
 - timer type or app, displayed resolution, number of cycles per timing, and number of repeats;
-- every raw trial time and actual length, acquisition order, any excluded trial and the reason for exclusion;
+- every raw trial time, actual full-cycle count, target length, actual measured length, block and acquisition order, any excluded trial and the reason for exclusion;
 - formulas, rounding, graph axes and units, fitting method, and whether the fitted intercept was free or fixed;
 - whether values are learner measurements, external observations (cite the dataset and its origin), simulation outputs, or invented illustrative values. Record the origin of each input separately.
 
@@ -130,22 +130,22 @@ Keep raw observations separate from calculated periods and fitted results. Do no
 
 ### 3.5 Record data transparently
 
-Use a table like this. Do not fill missing measurements with guesses.
+Use a table like this only as a summary when each included timing covers ten full cycles and the actual lengths within each target group are sufficiently close under a predeclared tolerance. Retain the per-attempt raw records in the [acquisition template](acquisition-template.csv) and distinguish the target lengths below from the measured lengths. Do not fill missing measurements with guesses.
 
-| Length (m) | Trial 1: 10 cycles (s) | Trial 2 (s) | Trial 3 (s) | Mean period (s) |
+| Target length (m) | Trial 1: 10 cycles (s) | Trial 2 (s) | Trial 3 (s) | Mean period (s) |
 |---:|---:|---:|---:|---:|
 | 0.25 | | | | |
 | 0.40 | | | | |
 | 0.55 | | | | |
 | 0.70 | | | | |
 
-Calculate each trial's period by dividing its 10-cycle time by 10. Calculate the mean period from the repeated period estimates.
+Calculate each included trial's period by dividing elapsed time by its actual full-cycle count. Average these periods within the planned target group, and report the included count, mean actual length, and measured-length range. Do not replace actual lengths with target values or include failed counts as valid trials. If actual lengths differ too much for grouping, retain individual pairs and use an alternative analysis after review; see the pilot protocol.
 
 If you cannot perform the experiment, use a traceable external dataset, clearly labeled simulation output, or the invented arithmetic example in §4. Preserve the original source classification. Only real observations can support an empirical conclusion; the alternative route does not establish your own physical measurement competence.
 
 ### 3.6 Analyze before explaining
 
-Make a scatter plot of mean period T against length L. Then make a second plot of T² against L.
+For the grouped introductory analysis, make a scatter plot of mean period T against mean actual length L. Then plot the square of each mean period against the corresponding mean actual length. Record missing groups and unequal repeat counts. The proposed free-intercept fit uses at least three distinct usable groups; if fewer remain, report insufficient data for this exercise. See the pilot protocol for the grouping assumptions and the distinction between grouped and trial-level diagnostics.
 
 The model predicts:
 
@@ -400,13 +400,14 @@ The value 9.81 m/s² is a rounded reference for classroom calculations, not a cl
 
 ## 13. Review record
 
-- Authoring status: instructional draft, version 0.2.6
+- Authoring status: instructional draft, version 0.2.7
 - Agent-assisted source and structure check: 2026-11-09; OpenStax pendulum derivation, NIST uncertainty terminology, and standard/local gravity reference checked against cited sections
 - Supplemental agent-assisted source check: 2026-11-16; VIM 2.26 definition verified, and OpenStax small-angle precision wording clarified
 - Reproducible arithmetic companion added: 2026-11-23; inputs are invented and explicitly *not* physical data; independent executable and physical reproducibility review still pending
 - Agent-assisted terminology and procedure check: 2026-11-30; VIM 2.21, 4.14 and 4.15 checked; clarified full-cycle timing, prerequisites, and evidence routes. Physical-run and learner-pilot protocol added, not executed.
 - Assessment alignment revision: 2026-12-07; fixed fictional critique prompt, independent-first response, origin-aware evidence routes and explicit not-assessed rule. No learner results or independent review asserted.
 - Experimental-design revision: 2026-12-21; proposed shuffled length blocks, recorded actual acquisition order, and distinguished mean-fit residuals from trial-level time-order diagnostics. No measurements or review outcomes asserted.
+- Acquisition-record revision: 2026-12-28; distinguish target and actual length, record actual cycle counts and exclusions, and make the introductory grouping convention explicit. Added an empty CSV template; no actual data or pilot outcomes asserted.
 - Independent subject-matter review: pending
 - Independent learning-design review: pending
 - Learner pilot: pending
